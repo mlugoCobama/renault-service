@@ -1,0 +1,7 @@
+{
+  "name": "citas-renault",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
