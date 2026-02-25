@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-button color="medium" fill="solid" shape="round" color="medium" (click)="cancel()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title >Firma de cliente</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="secondary" fill="solid" shape="round" (click)="confirm()" [disabled]="isDisable" [strong]="true">Confirmar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+
+  <ion-row>
+
+    <ion-col size="12" size-md="12" size-lg="12" class="ion-text-center">
+      <h4 >Favor de ingresar su firma.</h4>
+    </ion-col>
+    <ion-col size="12" size-md="12" size-lg="12" class="ion-text-center">
+      <canvas
+        #canvas
+        (touchstart)="startDrawing($event)"
+        (touchmove)="moved($event)"
+        (click)="signaturaPadChange($event)"
+        width="700"
+        height="200"
+        style="border:1px solid #000000;"
+      ></canvas>
+    </ion-col>
+    <ion-col size="12" size-md="12" size-lg="12" class="ion-text-center" *ngIf="signatureNeeded" >
+      <div color="danger">
+        La firma es requerida
+      </div>
+    </ion-col>
+    <ion-col size="12" size-md="12" size-lg="12" class="ion-text-center" >
+      <ion-checkbox (ionChange)="checkboxClick($event)">Acepto <a href="#" (click)="$event.stopPropagation()">aviso de privacidad</a></ion-checkbox>
+    </ion-col>
+    <ion-col size="12" size-md="12" size-lg="12" class="ion-text-center">
+      <ion-button (click)="clearPad()">Limpiar</ion-button>
+    </ion-col>
+  </ion-row>
+
+</ion-content>

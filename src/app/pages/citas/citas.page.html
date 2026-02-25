@@ -1,0 +1,33 @@
+<ion-header [translucent]="true" color="warning">
+  <ion-toolbar color="warning">
+    <ion-grid>
+      <ion-row class="ion-justify-content-start">
+        <ion-col size="1">
+          <ion-thumbnail>
+            <img src="https://cdnwp.dealerk.com/eed49ed7/uploads/sites/835/2021/05/logo-2021.png" alt="">
+          </ion-thumbnail>
+        </ion-col>
+        <ion-col>
+          <ion-title>
+            Citas de Servicio
+          </ion-title>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list *ngFor="let cita of dataCitas">
+    <ion-item  [routerLink]='["detalle-cita/" + cita.folio]'>
+      <ng-container *ngIf="cita.estatus === 'AC'; else elseTemplate">
+        <ion-icon aria-hidden="true" name="car-outline" slot="start"></ion-icon>
+      </ng-container>
+      <ng-template #elseTemplate>
+        <ion-icon aria-hidden="true" name="car-outline" slot="start"  color="success"></ion-icon>
+      </ng-template>
+      
+      <ion-label>{{ cita.folio }} {{ cita.placas }}	{{ cita.modelo }} {{ cita.anio }} {{ cita.color }} {{ cita.observaciones }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
